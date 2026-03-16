@@ -1,0 +1,52 @@
+[package]
+name = "zoopixel"
+version = "0.5.1"
+edition = "2021"
+authors = ["Juliano Cardona"]
+description = "Interactive 2D pixel-art virtual zoo of Venezuelan wildlife built in Rust"
+license = "MIT"
+
+[dependencies]
+macroquad = { version = "0.4", features = ["audio"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.31", features = ["bundled"] }
+quad-storage = "0.1"  # ✅ AGREGADO: Para guardado en Android 29+
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+
+# ✅ Configuración para Android
+[package.metadata.android]
+package_name = "com.tuusuario.zoopixel"
+label = "Zoo Pixel"
+assets = "assets/"
+fullscreen = true
+android_version = 29
+target_sdk_version = 29
+min_sdk_version = 26
+build_targets = ["aarch64-linux-android", "armv7-linux-androideabi"]
+
+# ✅ Orientación LANDSCAPE
+[package.metadata.android.activity_attributes]
+"android:exported" = "true"
+"android:screenOrientation" = "landscape"
+"android:keepScreenOn" = "true"
+"android:configChanges" = "orientation|screenSize"
+
+# ✅ Permisos de Android (solo hasta SDK 28)
+[[package.metadata.android.uses_permission]]
+name = "android.permission.WRITE_EXTERNAL_STORAGE"
+max_sdk_version = 28
+
+[[package.metadata.android.uses_permission]]
+name = "android.permission.READ_EXTERNAL_STORAGE"
+max_sdk_version = 28
